@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import type { ManagerMutation } from "@/lib/manager";
 import type { ModelCatalogItem } from "@/app/_lib/model-catalog";
 import { modelCatalogSchema } from "@/app/_lib/model-catalog";
+import { env } from "./env";
 import { useManager } from "./use-manager";
 
 const priceFormatter = new Intl.NumberFormat("en-US", {
@@ -36,8 +37,7 @@ const priceFormatter = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
-const LINQ_PHONE_NUMBER =
-  process.env.NEXT_PUBLIC_LINQ_PHONE_NUMBER ?? "+12025550123";
+const LINQ_PHONE_NUMBER = env.NEXT_PUBLIC_LINQ_PHONE_NUMBER;
 
 export function WorkspaceManager() {
   const { busy, error, mutate, snapshot } = useManager();
